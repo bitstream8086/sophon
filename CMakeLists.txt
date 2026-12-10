@@ -28,4 +28,8 @@ if(BUILD_TESTING)
     add_executable(sophon_tests tests/version_test.cpp)
     target_link_libraries(sophon_tests PRIVATE sophon_core)
     add_test(NAME sophon.version COMMAND sophon_tests)
+
+    add_executable(sophon_core_tests tests/core_test.cpp)
+    target_link_libraries(sophon_core_tests PRIVATE sophon_core)
+    add_test(NAME sophon.core COMMAND sophon_core_tests)
 endif()

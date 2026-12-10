@@ -42,4 +42,8 @@ if(BUILD_TESTING)
     add_executable(sophon_persistence_tests tests/persistence_test.cpp)
     target_link_libraries(sophon_persistence_tests PRIVATE sophon_core)
     add_test(NAME sophon.persistence COMMAND sophon_persistence_tests)
+
+    add_executable(sophon_task_service_tests tests/task_service_test.cpp)
+    target_link_libraries(sophon_task_service_tests PRIVATE sophon_core)
+    add_test(NAME sophon.task_service COMMAND sophon_task_service_tests)
 endif()

@@ -32,7 +32,7 @@ started by an external operating-system scheduler as a one-shot Sophon invocatio
 - One shared application core; three interface adapters.
 - Persistent data must have one authoritative storage layer.
 - AI-generated recommendations must not silently mutate user plans or records.
-- Optional topic monitoring is not part of the initial mandatory scope.
+- Topic monitoring is out of scope.
 
 ## Implementation sequence
 
@@ -42,4 +42,3 @@ started by an external operating-system scheduler as a one-shot Sophon invocatio
 4. Add study plans, assessment records, reports, and recommendations.
 5. Add research discovery and dotfile management.
 6. Connect the AIUI, TUI, and Web UI to the same core.
-7. Add optional scheduled topic monitoring.

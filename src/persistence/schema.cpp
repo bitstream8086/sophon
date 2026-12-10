@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     priority INTEGER NOT NULL DEFAULT 1
 );
 
-CREATE TABLE IF NOT EXISTS study_plans (
+CREATE TABLE IF NOT EXISTS subjects (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT NOT NULL DEFAULT '',
@@ -22,13 +22,23 @@ CREATE TABLE IF NOT EXISTS study_plans (
     updated_at INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS study_items (
+CREATE TABLE IF NOT EXISTS units (
     id TEXT PRIMARY KEY,
-    plan_id TEXT NOT NULL REFERENCES study_plans(id) ON DELETE CASCADE,
+    subject_id TEXT NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     description TEXT NOT NULL DEFAULT '',
     due_at INTEGER,
-    status INTEGER NOT NULL DEFAULT 0
+    status INTEGER NOT NULL DEFAULT 0,
+    progress_percent INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS learning_resources (
+    id TEXT PRIMARY KEY,
+    unit_id TEXT NOT NULL REFERENCES units(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL DEFAULT '',
+    kind TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS assessments (
@@ -64,12 +74,6 @@ CREATE TABLE IF NOT EXISTS dotfiles (
     checksum TEXT NOT NULL DEFAULT ''
 );
 
-CREATE TABLE IF NOT EXISTS monitored_topics (
-    id TEXT PRIMARY KEY,
-    topic TEXT NOT NULL,
-    last_checked_at INTEGER NOT NULL,
-    last_summary TEXT
-);
 )SQL";
     return db.execute(sql, error);
 }

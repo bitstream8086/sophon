@@ -2,7 +2,7 @@
 
 #include "assessment.hpp"
 #include "interest.hpp"
-#include "study_plan.hpp"
+#include "subject.hpp"
 #include "types.hpp"
 
 #include <string>
@@ -10,18 +10,25 @@
 
 namespace sophon::core {
 
+struct LearningRecommendation {
+    Id subject_id;
+    Id unit_id;
+    Id resource_id;
+    std::string suggested_todo;
+    std::string rationale;
+};
+
 class ILearningRecommender {
 public:
     virtual ~ILearningRecommender() = default;
-    // Returns suggested next activities; never mutates the provided plan/records.
-    virtual std::vector<std::string> recommend_next_activities(
-        const StudyPlan& plan, const std::vector<Assessment>& assessments) = 0;
+    // Returns suggested next study actions; never mutates provided records.
+    virtual std::vector<LearningRecommendation> recommend_next(
+        const std::vector<Subject>& subjects, const std::vector<Assessment>& assessments) = 0;
 };
 
 class IArticleDiscovery {
 public:
     virtual ~IArticleDiscovery() = default;
-    // Returns candidate articles for an interest area; caller decides what to store.
     virtual std::vector<ArticleRecommendation> discover(const InterestArea& area) = 0;
 };
 

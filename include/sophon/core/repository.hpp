@@ -3,8 +3,7 @@
 #include "assessment.hpp"
 #include "dotfile.hpp"
 #include "interest.hpp"
-#include "monitor.hpp"
-#include "study_plan.hpp"
+#include "subject.hpp"
 #include "task.hpp"
 #include "types.hpp"
 
@@ -23,12 +22,12 @@ public:
     virtual void remove(const Id& id) = 0;
 };
 
-class IStudyPlanRepository {
+class ISubjectRepository {
 public:
-    virtual ~IStudyPlanRepository() = default;
-    virtual StudyPlan save(StudyPlan plan) = 0;
-    virtual std::optional<StudyPlan> find(const Id& id) const = 0;
-    virtual std::vector<StudyPlan> list() const = 0;
+    virtual ~ISubjectRepository() = default;
+    virtual Subject save(Subject subject) = 0;
+    virtual std::optional<Subject> find(const Id& id) const = 0;
+    virtual std::vector<Subject> list() const = 0;
     virtual void remove(const Id& id) = 0;
 };
 
@@ -60,13 +59,5 @@ public:
     virtual void remove(const Id& id) = 0;
 };
 
-class IMonitoredTopicRepository {
-public:
-    virtual ~IMonitoredTopicRepository() = default;
-    virtual MonitoredTopic save(MonitoredTopic topic) = 0;
-    virtual std::optional<MonitoredTopic> find(const Id& id) const = 0;
-    virtual std::vector<MonitoredTopic> list() const = 0;
-    virtual void remove(const Id& id) = 0;
-};
 
 }  // namespace sophon::core

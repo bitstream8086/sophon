@@ -45,6 +45,22 @@ FetchContent_MakeAvailable(ftxui)
 add_executable(sophon_tui src/tui/main.cpp)
 target_link_libraries(sophon_tui PRIVATE sophon_core ftxui::screen ftxui::dom ftxui::component)
 
+FetchContent_Declare(asio
+    GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
+    GIT_TAG asio-1-30-2
+)
+FetchContent_MakeAvailable(asio)
+set(ASIO_INCLUDE_DIR ${asio_SOURCE_DIR}/asio/include CACHE PATH "asio include" FORCE)
+
+FetchContent_Declare(crow
+    GIT_REPOSITORY https://github.com/CrowCpp/Crow.git
+    GIT_TAG v1.2.0
+)
+FetchContent_MakeAvailable(crow)
+
+add_executable(sophon_web src/web/main.cpp)
+target_link_libraries(sophon_web PRIVATE sophon_core Crow::Crow)
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(sophon_tests tests/version_test.cpp)

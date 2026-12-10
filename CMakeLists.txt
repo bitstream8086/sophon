@@ -9,6 +9,10 @@ project(Sophon
 add_library(sophon_options INTERFACE)
 target_compile_features(sophon_options INTERFACE cxx_std_20)
 
+target_compile_options(sophon_options INTERFACE
+    $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall -Wextra -Wpedantic>
+)
+
 add_library(sophon_core INTERFACE)
 target_link_libraries(sophon_core INTERFACE sophon_options)
 target_include_directories(sophon_core INTERFACE

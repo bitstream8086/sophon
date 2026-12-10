@@ -38,7 +38,7 @@ started by an external operating-system scheduler as a one-shot Sophon invocatio
 
 1. Establish the core contracts and data model.
 2. Implement persistence and deterministic operations.
-3. Implement and test the task/deadline capability.
+3. Implement and test deadline capability.
 4. Add study plans, assessment records, reports, and recommendations.
 5. Add research discovery and dotfile management.
 6. Connect the AIUI, TUI, and Web UI to the same core.

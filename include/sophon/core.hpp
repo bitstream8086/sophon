@@ -10,6 +10,8 @@
 #include "core/simple_learning_recommender.hpp"
 #include "core/subject_service.hpp"
 #include "core/report.hpp"
+#include "core/arxiv_article_discovery.hpp"
+#include "core/dotfile_manager.hpp"
 #include "core/interest.hpp"
 #include "core/dotfile.hpp"
 #include "core/repository.hpp"

@@ -20,13 +20,17 @@ add_library(sophon_core STATIC
     src/persistence/sqlite_task_repository.cpp
     src/persistence/sqlite_subject_repository.cpp
     src/persistence/sqlite_assessment_repository.cpp
+    src/persistence/sqlite_interest_repository.cpp
+    src/persistence/sqlite_dotfile_repository.cpp
+    src/core/dotfile_manager.cpp
+    src/core/arxiv_article_discovery.cpp
 )
 target_link_libraries(sophon_core PUBLIC sophon_options)
 target_include_directories(sophon_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
-target_link_libraries(sophon_core PUBLIC sqlite3)
+target_link_libraries(sophon_core PUBLIC sqlite3 curl)
 
 add_executable(sophon src/main.cpp)
 target_link_libraries(sophon PRIVATE sophon_core)
@@ -52,4 +56,8 @@ if(BUILD_TESTING)
     add_executable(sophon_learning_tests tests/learning_test.cpp)
     target_link_libraries(sophon_learning_tests PRIVATE sophon_core)
     add_test(NAME sophon.learning COMMAND sophon_learning_tests)
+
+    add_executable(sophon_research_dotfiles_tests tests/research_dotfiles_test.cpp)
+    target_link_libraries(sophon_research_dotfiles_tests PRIVATE sophon_core)
+    add_test(NAME sophon.research_dotfiles COMMAND sophon_research_dotfiles_tests)
 endif()

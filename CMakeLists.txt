@@ -35,6 +35,16 @@ target_link_libraries(sophon_core PUBLIC sqlite3 curl)
 add_executable(sophon src/main.cpp)
 target_link_libraries(sophon PRIVATE sophon_core)
 
+include(FetchContent)
+FetchContent_Declare(ftxui
+    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+    GIT_TAG v5.0.0
+)
+FetchContent_MakeAvailable(ftxui)
+
+add_executable(sophon_tui src/tui/main.cpp)
+target_link_libraries(sophon_tui PRIVATE sophon_core ftxui::screen ftxui::dom ftxui::component)
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(sophon_tests tests/version_test.cpp)

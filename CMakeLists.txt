@@ -35,6 +35,9 @@ target_link_libraries(sophon_core PUBLIC sqlite3 curl)
 add_executable(sophon src/main.cpp)
 target_link_libraries(sophon PRIVATE sophon_core)
 
+add_executable(sophon_aiui src/aiui/main.cpp)
+target_link_libraries(sophon_aiui PRIVATE sophon_core)
+
 include(FetchContent)
 FetchContent_Declare(ftxui
     GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
